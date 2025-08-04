@@ -1,0 +1,181 @@
+II. Spring Boot Essentials 🌿
+This section covers the core aspects of the Spring Boot framework, crucial for building modern Java applications.
+
+1. Spring Framework Core
+What is IoC (Inversion of Control) and DI (Dependency Injection)?
+
+IoC: A design principle where the control of object creation and dependency management is transferred from the application to a container (the Spring IoC container).
+
+DI: A specific implementation of IoC where the container injects dependencies into objects, rather than objects creating or looking up their dependencies.
+
+Types of DI: Constructor Injection (preferred), Setter Injection, Field Injection.
+
+What is a Spring Bean? Explain different bean scopes.
+
+A Bean is an object that is instantiated, assembled, and managed by the Spring IoC container.
+
+Scopes:
+
+singleton (default): Only one instance of the bean exists per Spring IoC container.
+
+prototype: A new instance of the bean is created every time it's requested.
+
+request: A new instance created for each HTTP request. (Web-aware scope)
+
+session: A new instance created for each HTTP session. (Web-aware scope)
+
+application: A new instance created for the entire ServletContext. (Web-aware scope)
+
+2. Spring Boot Fundamentals
+What is Spring Boot and what are its advantages?
+
+Spring Boot: An extension of the Spring framework that simplifies the development of production-ready, standalone Spring applications.
+
+Advantages:
+
+Auto-configuration: Automatically configures Spring application based on dependencies.
+
+Embedded Servers: Includes embedded Tomcat, Jetty, or Undertow, eliminating the need for separate deployment.
+
+Starters: Pre-configured dependency sets that simplify build configuration (e.g., spring-boot-starter-web, spring-boot-starter-data-jpa).
+
+No XML Configuration: Heavily favors convention over configuration, primarily using annotations and properties files.
+
+Production-Ready Features: Provides Actuator for monitoring, externalized configuration, and more.
+
+Explain the @SpringBootApplication annotation.
+
+It's a convenience annotation that combines three commonly used Spring Boot annotations:
+
+@Configuration: Tags the class as a source of bean definitions.
+
+@EnableAutoConfiguration: Enables Spring Boot's auto-configuration mechanism.
+
+@ComponentScan: Enables component scanning on the package where the application class resides (and its sub-packages).
+
+What are Spring Boot Starters? Give examples.
+
+Starters are a set of convenient dependency descriptors that you can include in your application. They contain all the transitive dependencies needed for a particular module.
+
+Examples: spring-boot-starter-web (for web applications with RESTful services), spring-boot-starter-data-jpa (for JPA/Hibernate integration), spring-boot-starter-test (for testing).
+
+How does Spring Boot auto-configuration work?
+
+Spring Boot examines the classpath for certain classes or configurations. Based on what it finds, it makes intelligent decisions about how to configure the application.
+
+It uses @Conditional annotations (e.g., @ConditionalOnClass, @ConditionalOnMissingBean) to conditionally apply configurations.
+
+3. RESTful Web Services with Spring Boot
+Difference between @Controller and @RestController?
+
+@Controller: A Spring MVC annotation primarily used for traditional web applications returning views (HTML pages). Methods typically return a String representing a view name.
+
+@RestController: A specialized version of @Controller that combines @Controller and @ResponseBody. It's used for building RESTful web services that directly return data (e.g., JSON, XML) in the response body, without view resolution.
+
+Explain common REST annotations: @RequestMapping, @GetMapping, @PostMapping, @PutMapping, @DeleteMapping, @RequestBody, @ResponseBody, @PathVariable, @RequestParam.
+
+@RequestMapping: Maps HTTP requests to handler methods. Can be used at class or method level, and can specify HTTP method, path, consumes, produces.
+
+@GetMapping, @PostMapping, @PutMapping, @DeleteMapping: Convenience annotations for specific HTTP methods, shorthand for @RequestMapping(method = RequestMethod.GET/POST/PUT/DELETE).
+
+@RequestBody: Binds the HTTP request body to a method parameter. Useful for receiving JSON/XML data.
+
+@ResponseBody: Binds the method return value to the HTTP response body. Automatically serializes the return value into JSON/XML.
+
+@PathVariable: Extracts values from the URI path. Example: /users/{id}.
+
+@RequestParam: Extracts values from the query parameters in the URL. Example: /users?name=John.
+
+How do you handle exceptions in a Spring Boot REST API?
+
+@ControllerAdvice: A global exception handler annotation that allows centralized exception handling across multiple controllers.
+
+@ExceptionHandler: Used within a controller or a @ControllerAdvice class to handle specific types of exceptions thrown by handler methods.
+
+Example: Create a class annotated with @ControllerAdvice and define methods with @ExceptionHandler(YourException.class) to return custom error responses.
+
+What are DTOs (Data Transfer Objects) and why use them?
+
+DTOs are simple POJOs (Plain Old Java Objects) used to transfer data between different layers of an application (e.g., from service layer to controller, or from API to client).
+
+Why use them?
+
+Data Exposure Control: Prevents exposing internal entity details (like sensitive fields or unnecessary relationships) directly to the client.
+
+Decoupling: Decouples the API contract from the internal domain model.
+
+Reduced Payload: Allows sending only the required data, reducing network traffic.
+
+4. Spring Data JPA / Hibernate
+What is JPA and Hibernate? How do they relate to Spring Data JPA?
+
+JPA (Java Persistence API): A Java specification for managing relational data in Java applications. It defines a standard for Object-Relational Mapping (ORM).
+
+Hibernate: A popular implementation of the JPA specification. It's an ORM framework that maps Java objects to relational database tables.
+
+Spring Data JPA: A Spring module that simplifies the implementation of JPA-based data access layers. It provides interfaces like JpaRepository and CrudRepository that automatically generate boilerplate code for common CRUD operations based on method naming conventions, abstracting away much of the boilerplate Hibernate/JPA code.
+
+Explain @Entity, @Table, @Id, @Column annotations.
+
+@Entity: Marks a class as a JPA entity, indicating that it's mapped to a database table.
+
+@Table: (Optional) Specifies the database table name that the entity is mapped to. If omitted, the class name is used.
+
+@Id: Marks a field as the primary key of the entity.
+
+@Column: (Optional) Specifies the database column name, length, nullability, etc. If omitted, the field name is used.
+
+What is @Transactional? Explain its importance.
+
+@Transactional: A Spring annotation that marks a method or class as transactional. It ensures that the code within the transactional context executes as a single, atomic unit of work.
+
+Importance:
+
+ACID Properties: Ensures Atomicity, Consistency, Isolation, Durability for database operations.
+
+Rollback: If an unchecked exception occurs within a transactional method, the transaction is automatically rolled back.
+
+Connection Management: Spring handles opening and closing database connections, and managing transactions.
+
+Difference between Lazy and Eager loading in JPA? What is the N+1 problem?
+
+Lazy Loading: Related entities (e.g., collections in a one-to-many relationship) are loaded from the database only when they are explicitly accessed.
+
+Benefit: Improves performance by avoiding unnecessary data retrieval.
+
+Risk: Can lead to LazyInitializationException if the session is closed before accessing the lazily loaded data.
+
+Eager Loading: Related entities are loaded immediately along with the primary entity.
+
+Benefit: All related data is available immediately.
+
+Risk: Can lead to performance issues if too much data is loaded, and contributes to the N+1 problem.
+
+N+1 Problem: Occurs when you fetch 'N' primary entities, and then for each of those 'N' entities, you execute an additional query (the '+1' query) to fetch their lazily loaded related data. This results in N+1 queries instead of a single query, severely impacting performance.
+
+5. Spring Security
+What is the difference between Authentication and Authorization?
+
+Authentication: The process of verifying the identity of a user or system ("Who are you?"). Example: User logging in with username and password.
+
+Authorization: The process of determining what an authenticated user or system is permitted to do ("What can you access/do?"). Example: Checking if a user has the 'ADMIN' role to access a specific resource.
+
+How do you secure a REST API in Spring Boot?
+
+Common approaches include:
+
+Basic Authentication: Simplest, credentials sent in Base64 encoded format. Not suitable for production alone.
+
+Form-based Authentication: Standard web application approach.
+
+Session-based Authentication: Server maintains a session for the authenticated user.
+
+Token-based Authentication (JWT - JSON Web Tokens): Client sends a token with each request. Stateless, good for REST APIs and microservices.
+
+OAuth2: An authorization framework for delegated authorization.
+
+Explain the SecurityContext and SecurityContextHolder.
+
+SecurityContext: Stores details about the currently authenticated user (the Authentication object).
+
+SecurityContextHolder: A helper class that provides access to the SecurityContext. By default, it uses a ThreadLocal to store the SecurityContext, making it available to all methods executed by the same thread.
